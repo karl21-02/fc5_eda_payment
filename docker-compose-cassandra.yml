@@ -1,0 +1,78 @@
+services:
+  cassandra-node-0:
+    image: cassandra
+    container_name: cassandra-node-0
+    environment:
+      - CASSANDRA_SEEDS=cassandra-node-0
+      - CASSANDRA_CLUSTER_NAME=MyCluster
+      - CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch
+      - CASSANDRA_DC=datacenter11
+      - MAX_HEAP_SIZE=512M
+      - HEAP_NEWSIZE=100M
+    ports:
+      - "37000:7000"   # 노드간 클러스터 내부 통신
+      - "37001:7001"   # 노드간 보안 통신에 사용
+      - "9042:9042"    # CQL 클라이언트와 통신
+    healthcheck:
+      test: ["CMD", "cqlsh", "-e", "describe keyspaces"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    networks:
+      - cassandra-net
+
+  cassandra-node-1:
+    image: cassandra
+    container_name: cassandra-node-1
+    environment:
+      - CASSANDRA_SEEDS=cassandra-node-0
+      - CASSANDRA_CLUSTER_NAME=MyCluster
+      - CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch
+      - CASSANDRA_DC=datacenter11
+      - MAX_HEAP_SIZE=512M
+      - HEAP_NEWSIZE=100M
+    ports:
+      - "17000:7000"
+      - "17001:7001"
+      - "19042:9042"
+    depends_on:
+      cassandra-node-0:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    networks:
+      - cassandra-net
+
+  cassandra-node-2:
+    image: cassandra
+    container_name: cassandra-node-2
+    environment:
+      - CASSANDRA_SEEDS=cassandra-node-0
+      - CASSANDRA_CLUSTER_NAME=MyCluster
+      - CASSANDRA_ENDPOINT_SNITCH=GossipingPropertyFileSnitch
+      - CASSANDRA_DC=datacenter11
+      - MAX_HEAP_SIZE=512M
+      - HEAP_NEWSIZE=100M
+    ports:
+      - "27000:7000"
+      - "27001:7001"
+      - "29042:9042"
+    depends_on:
+      cassandra-node-0:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 1G
+    networks:
+      - cassandra-net
+
+networks:
+  cassandra-net:
+    driver: bridge

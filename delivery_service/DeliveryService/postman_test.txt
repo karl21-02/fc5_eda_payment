@@ -1,0 +1,29 @@
+### 1. 주소 등록
+POST http://localhost:8083/delivery/addresses
+Content-Type: application/json
+
+{
+    "userId": 1,
+    "address": "서울시 강남구 테헤란로 123",
+    "alias": "집"
+}
+
+### 2. 배송 요청
+POST http://localhost:8083/delivery/process-delivery
+Content-Type: application/json
+
+{
+    "orderId": 1,
+    "productName": "노트북",
+    "productCount": 2,
+    "address": "서울시 강남구 테헤란로 123"
+}
+
+### 3. 주소 ID로 조회
+GET http://localhost:8083/delivery/addresses/1
+
+### 4. 사용자의 모든 주소 조회
+GET http://localhost:8083/delivery/users/1/addresses
+
+### 5. 배송 조회
+GET http://localhost:8083/delivery/deliveries/1

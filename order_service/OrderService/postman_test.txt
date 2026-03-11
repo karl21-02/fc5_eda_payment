@@ -1,0 +1,217 @@
+===============================================
+FC5 EDA Payment - Postman API Test Collection
+===============================================
+
+Base URLs:
+- Member Service:   http://localhost:8081
+- Payment Service:  http://localhost:8082
+- Delivery Service: http://localhost:8083
+- Search Service:   http://localhost:8084
+- Catalog Service:  http://localhost:8085
+- Order Service:    http://localhost:8086
+
+===============================================
+1. MEMBER SERVICE (8081)
+===============================================
+
+### 1-1. 회원 등록
+POST http://localhost:8081/member/users/registration
+Content-Type: application/json
+
+{
+    "loginId": "user1",
+    "userName": "홍길동"
+}
+
+### 1-2. 회원 정보 수정
+PUT http://localhost:8081/member/users/1/modify
+Content-Type: application/json
+
+{
+    "userName": "홍길동수정"
+}
+
+### 1-3. 로그인
+POST http://localhost:8081/member/users/user1/login
+Content-Type: application/json
+
+===============================================
+2. PAYMENT SERVICE (8082)
+===============================================
+
+### 2-1. 결제 수단 등록
+POST http://localhost:8082/payment/methods
+Content-Type: application/json
+
+{
+    "userId": 1,
+    "paymentMethodType": "CREDIT_CARD",
+    "creditCardNumber": "1234-5678-9012-3456"
+}
+
+### 2-2. 결제 처리
+POST http://localhost:8082/payment/process-payment
+Content-Type: application/json
+
+{
+    "userId": 1,
+    "orderId": 1,
+    "amountKRW": 50000,
+    "paymentMethodId": 1
+}
+
+### 2-3. 사용자 결제 수단 조회
+GET http://localhost:8082/payment/users/1/first-method
+
+### 2-4. 결제 정보 조회
+GET http://localhost:8082/payment/payments/1
+
+===============================================
+3. DELIVERY SERVICE (8083)
+===============================================
+
+### 3-1. 배송 주소 등록
+POST http://localhost:8083/delivery/addresses
+Content-Type: application/json
+
+{
+    "userId": 1,
+    "address": "서울시 강남구 테헤란로 123",
+    "alias": "회사"
+}
+
+### 3-2. 배송 처리
+POST http://localhost:8083/delivery/process-delivery
+Content-Type: application/json
+
+{
+    "orderId": 1,
+    "productName": "노트북",
+    "productCount": 1,
+    "address": "서울시 강남구 테헤란로 123"
+}
+
+### 3-3. 주소 조회
+GET http://localhost:8083/delivery/addresses/1
+
+### 3-4. 사용자 주소 목록 조회
+GET http://localhost:8083/delivery/users/1/addresses
+
+### 3-5. 배송 정보 조회
+GET http://localhost:8083/delivery/deliveries/1
+
+===============================================
+4. SEARCH SERVICE (8084)
+===============================================
+
+### 4-1. 태그 캐시 추가
+POST http://localhost:8084/search/addTagCache
+Content-Type: application/json
+
+{
+    "productId": 1,
+    "tags": ["전자제품", "노트북", "컴퓨터"]
+}
+
+### 4-2. 태그 캐시 삭제
+POST http://localhost:8084/search/removeTagCache
+Content-Type: application/json
+
+{
+    "productId": 1,
+    "tags": ["전자제품"]
+}
+
+### 4-3. 태그로 상품 ID 검색
+GET http://localhost:8084/search/tags/노트북/productIds
+
+===============================================
+5. CATALOG SERVICE (8085)
+===============================================
+
+### 5-1. 상품 등록
+POST http://localhost:8085/catalog/products
+Content-Type: application/json
+
+{
+    "sellerId": 1,
+    "name": "맥북 프로 14인치",
+    "description": "M3 Pro 칩 탑재 맥북 프로",
+    "price": 2990000,
+    "stockCount": 100,
+    "tags": ["전자제품", "노트북", "애플", "맥북"]
+}
+
+### 5-2. 상품 조회
+GET http://localhost:8085/catalog/products/1
+
+### 5-3. 판매자별 상품 조회
+GET http://localhost:8085/catalog/sellers/1/products
+
+### 5-4. 재고 감소
+POST http://localhost:8085/catalog/products/1/decreaseStockCount
+Content-Type: application/json
+
+{
+    "decreaseCount": 5
+}
+
+### 5-5. 상품 삭제
+DELETE http://localhost:8085/catalog/products/1
+
+===============================================
+6. ORDER SERVICE (8086)
+===============================================
+
+### 6-1. 주문 시작
+POST http://localhost:8086/order/start-order
+Content-Type: application/json
+
+{
+    "userId": 1,
+    "productId": 1,
+    "count": 2
+}
+
+### 6-2. 주문 완료
+POST http://localhost:8086/order/finish-order
+Content-Type: application/json
+
+{
+    "orderId": 1,
+    "paymentMethodId": 1,
+    "addressId": 1
+}
+
+### 6-3. 사용자 주문 목록 조회
+GET http://localhost:8086/order/users/1/orders
+
+### 6-4. 주문 상세 조회
+GET http://localhost:8086/order/orders/1
+
+===============================================
+테스트 시나리오 (순서대로 실행)
+===============================================
+
+1. 회원 등록 (Member Service)
+   POST http://localhost:8081/member/users/registration
+
+2. 결제 수단 등록 (Payment Service)
+   POST http://localhost:8082/payment/methods
+
+3. 배송 주소 등록 (Delivery Service)
+   POST http://localhost:8083/delivery/addresses
+
+4. 상품 등록 (Catalog Service)
+   POST http://localhost:8085/catalog/products
+
+5. 주문 시작 (Order Service)
+   POST http://localhost:8086/order/start-order
+
+6. 주문 완료 (Order Service)
+   POST http://localhost:8086/order/finish-order
+
+7. 주문 상세 조회 (Order Service)
+   GET http://localhost:8086/order/orders/1
+
+===============================================

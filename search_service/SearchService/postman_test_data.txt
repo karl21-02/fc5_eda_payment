@@ -1,0 +1,65 @@
+===============================================
+SearchService Postman Test Data
+===============================================
+
+-----------------------------------------------
+1. 태그 캐시 추가
+-----------------------------------------------
+URL: POST http://localhost:8080/search/addTagCache
+Content-Type: application/json
+
+Body:
+{
+    "productId": 1001,
+    "tags": ["electronics", "smartphone", "samsung"]
+}
+
+Body (예시 2):
+{
+    "productId": 1002,
+    "tags": ["electronics", "laptop", "apple"]
+}
+
+Body (예시 3):
+{
+    "productId": 1003,
+    "tags": ["fashion", "shoes", "nike"]
+}
+
+-----------------------------------------------
+2. 태그 캐시 제거
+-----------------------------------------------
+URL: POST http://localhost:8080/search/removeTagCache
+Content-Type: application/json
+
+Body:
+{
+    "productId": 1001,
+    "tags": ["smartphone"]
+}
+
+Body (예시 2):
+{
+    "productId": 1002,
+    "tags": ["laptop", "apple"]
+}
+
+-----------------------------------------------
+3. 태그로 상품 ID 조회
+-----------------------------------------------
+URL: POST http://localhost:8080/search/tags/{tag}/productIds
+Content-Type: application/json
+
+예시 URL:
+- POST http://localhost:8080/search/tags/electronics/productIds
+- POST http://localhost:8080/search/tags/fashion/productIds
+- POST http://localhost:8080/search/tags/smartphone/productIds
+
+===============================================
+테스트 시나리오
+===============================================
+
+1. 먼저 addTagCache로 여러 상품의 태그 추가
+2. tags/{tag}/productIds로 태그 검색 확인
+3. removeTagCache로 일부 태그 제거
+4. 다시 검색하여 제거 확인

@@ -1,0 +1,46 @@
+========================================
+MemberService API - Postman 테스트 가이드
+========================================
+
+Base URL: http://localhost:8080
+
+----------------------------------------
+1. 회원 등록 (Register User)
+----------------------------------------
+Method: POST
+URL: http://localhost:8080/member/users/registration
+Headers:
+  Content-Type: application/json
+Body (raw JSON):
+{
+    "loginId": "user01",
+    "userName": "홍길동"
+}
+
+----------------------------------------
+2. 회원 정보 수정 (Modify User)
+----------------------------------------
+Method: POST
+URL: http://localhost:8080/member/users/{userId}/modify
+Headers:
+  Content-Type: application/json
+Body (raw JSON):
+{
+    "userName": "김철수"
+}
+
+예시:
+URL: http://localhost:8080/member/users/1/modify
+
+----------------------------------------
+3. 로그인 (Login)
+----------------------------------------
+Method: GET
+URL: http://localhost:8080/member/users/{loginId}/login
+Headers: 없음
+Body: 없음
+
+예시:
+URL: http://localhost:8080/member/users/user01/login
+
+========================================
